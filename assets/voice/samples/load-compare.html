@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>L 的声音对比</title>
+<style>
+  body { margin:0; padding:28px 20px 60px; background:#08080b; color:#e9e9ee; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+  h1 { margin:0 0 6px; font-size:20px; letter-spacing:.06em; }
+  p { color:rgba(255,255,255,.45); font-size:12px; line-height:1.8; }
+  .wrap { max-width:820px; margin:0 auto; }
+  .card { margin:14px 0; padding:16px; border-radius:16px; background:#111218; border:1px solid rgba(255,255,255,.08); }
+  .card b { display:block; margin-bottom:4px; font-size:13px; letter-spacing:.04em; }
+  .card small { display:block; margin-bottom:10px; color:rgba(255,255,255,.38); font-size:10.5px; line-height:1.7; }
+  audio { width:100%; height:38px; }
+  .tag { display:inline-block; margin-left:6px; padding:2px 7px; border-radius:999px; background:#2a2350; color:#cfc4ff; font-size:9px; letter-spacing:.05em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>L 的声音对比</h1>
+  <p>先听「当前语音包」，再听你当时发的 A / B。告诉我：是<b>音色</b>不对，还是<b>变调/语速</b>怪，还是这句日语本身读得怪。</p>
+
+  <div class="card">
+    <b>最新 · 「……おかえり。会いたかった。」<span class="tag">IntellectualSenior / pitch 0 / speed 0.95</span></b>
+    <small>游戏里现在播的就是这条。</small>
+    <audio controls preload="metadata" src="../load/14fe86a2e87f.mp3"></audio>
+  </div>
+
+  <div class="card">
+    <b>最新 · 第二句「ずっと待ってた。今日は、まず君の話を聞きたい。」<span class="tag">IntellectualSenior / pitch 0 / speed 0.95</span></b>
+    <small>长句更能听语气。</small>
+    <audio controls preload="metadata" src="../load/311647edae8c.mp3"></audio>
+  </div>
+
+  <div class="card">
+    <b>上一版 · DominantMan<span class="tag">备选音色</span></b>
+    <small>刚才试过的备选，方便对比。</small>
+    <audio controls preload="metadata" src="../load/802db8f0ca98.mp3"></audio>
+  </div>
+
+  <div class="card">
+    <b>最旧版 · IntellectualSenior + 变调<span class="tag">pitch -1 / speed 0.95</span></b>
+    <small>最开始那版，听变调的影响。</small>
+    <audio controls preload="metadata" src="../load/dce05aba2fde.mp3"></audio>
+  </div>
+
+  <div class="card">
+    <b>A · Japanese_IntellectualSenior（你当时发的正选）</b>
+    <small>控制台原始参数，没有额外升降调。</small>
+    <audio controls preload="metadata" src="L-chosen.mp3"></audio>
+  </div>
+
+  <div class="card">
+    <b>B · Japanese_DominantMan（备选）</b>
+    <small>如果 A 的音色本身就不像 L，这条可以当参考。</small>
+    <audio controls preload="metadata" src="L-B.mp3"></audio>
+  </div>
+</div>
+</body>
+</html>

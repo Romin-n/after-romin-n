@@ -4648,3 +4648,785 @@ html, body {
 .age-actions { display: flex; gap: 10px; margin-top: 20px; }
 .age-actions button { flex: 1; }
 .age-small { margin-top: 14px; font-size: 11px !important; color: #8d849d !important; }
+
+/* ---- 3.34：聊天样式切换 / 设置下拉 ---- */
+#chatStyle, #lAdmin, #replyLength {
+  flex: 0 0 auto;
+  min-width: 104px;
+  padding: 7px 9px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 9px;
+  background: #1a1822;
+  color: #eee;
+  font: inherit;
+  font-size: 12px;
+}
+body.chat-wechat .scene .vn .chat-stream { display: flex !important; }
+body.chat-wechat .scene .vn .vn-text { display: none !important; }
+body.chat-wechat .scene .vn .vn-speaker { display: none !important; }
+body.chat-vn .scene .vn .chat-stream { display: none !important; }
+body.chat-vn .scene .vn .vn-text { display: block !important; }
+body.chat-vn .scene .vn .vn-speaker { display: block !important; }
+
+/* 微信式：动作旁白独立灰色小气泡 */
+.chat-msg.action {
+  align-self: flex-start;
+  max-width: 88%;
+  padding-left: 36px;
+}
+.chat-msg.action .chat-avatar,
+.chat-msg.action .chat-name { display: none !important; }
+.chat-msg.action .chat-bubble {
+  padding: 5px 10px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: rgba(255,255,255,.48);
+  font-size: 12px;
+  line-height: 1.55;
+  border-radius: 0;
+}
+
+/* ---- 3.34 更新提示 ---- */
+.update-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(3,3,6,.82);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.update-gate[hidden] { display: none !important; }
+.update-card {
+  width: min(92vw, 560px);
+  max-height: min(78vh, 680px);
+  overflow: auto;
+  padding: 22px 20px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 18px;
+  background: #121019;
+  color: #eee;
+}
+.update-card h1 { margin: 6px 0 12px; font-size: 22px; font-weight: 500; }
+.update-body { font-size: 13px; line-height: 1.75; color: rgba(255,255,255,.78); }
+.update-body b { color: #fff; font-weight: 500; }
+.update-body p { margin: 8px 0; }
+
+.update-card .age-actions {
+  position: sticky;
+  bottom: -22px;
+  margin: 14px -20px -22px;
+  padding: 12px 20px calc(14px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(18,16,25,0), #121019 30%);
+}
+
+/* ---- 3.34.1：微信式默认修正 / 去重 ---- */
+body.chat-wechat .scene .vn .vn-time,
+body.chat-wechat .scene .vn .vn-actions-row {
+  display: none !important;
+}
+body.chat-wechat .chat-name {
+  margin: 0 0 2px 4px;
+  font-size: 9px;
+  line-height: 1.2;
+  letter-spacing: .08em;
+  color: var(--c2, #cdb6ff) !important;
+}
+body.chat-wechat .chat-msg.me .chat-name {
+  margin: 0 4px 2px 0;
+  color: rgba(235, 230, 245, .42) !important;
+}
+body.chat-wechat .chat-bubble {
+  color: #e8e3f2;
+}
+
+/* ---- 3.34.3 微信式：头像/时间/操作/语音 ---- */
+body.chat-wechat .chat-msg { align-items: center; }
+body.chat-wechat .chat-avatar-col {
+  display: flex;
+  flex: 0 0 32px;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+body.chat-wechat .chat-avatar-col .chat-avatar { flex: 0 0 28px; }
+body.chat-wechat .chat-avatar-col .chat-time {
+  margin: 0;
+  font-size: 8px;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  color: rgba(255,255,255,.28);
+}
+body.chat-wechat .chat-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+body.chat-wechat .chat-msg.me .chat-body { align-items: flex-end; }
+body.chat-wechat .chat-action {
+  padding: 1px 5px;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  color: rgba(255,255,255,.42);
+}
+body.chat-wechat .chat-action:hover { background: transparent; color: #fff; }
+body.chat-wechat .chat-voice {
+  margin-top: 4px;
+  padding: 3px 8px;
+  border: 1px solid rgba(205,182,255,.2);
+  border-radius: 999px;
+  background: rgba(205,182,255,.06);
+  color: rgba(205,182,255,.78);
+  font-size: 9px;
+}
+
+.lock-pkg-row {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0;
+}
+.lock-pkg-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 9px;
+  background: #1a1822;
+  color: #eee;
+  font-size: 12px;
+}
+.lock-pkg-row button {
+  flex: 0 0 auto;
+  padding: 8px 10px;
+  font-size: 11px;
+}
+
+/* ---- 3.34.4：圆气泡 / 右下角操作 / 长按菜单 ---- */
+body.chat-wechat .chat-bubble {
+  border-radius: 20px 20px 20px 6px;
+}
+body.chat-wechat .chat-msg.me .chat-bubble {
+  border-radius: 20px 20px 6px 20px;
+}
+body.chat-wechat .chat-actions {
+  align-self: flex-start;
+  justify-content: flex-start;
+  margin: 2px 0 0 2px;
+  gap: 2px;
+}
+.chat-menu {
+  position: fixed;
+  z-index: 500;
+  display: flex;
+  min-width: 112px;
+  padding: 5px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 12px;
+  background: rgba(22,20,30,.98);
+  box-shadow: 0 12px 32px rgba(0,0,0,.5);
+}
+.chat-menu button {
+  flex: 1;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #eee;
+  font-size: 12px;
+}
+.chat-menu button:hover { background: rgba(255,255,255,.1); }
+.chat-text-preview {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 510;
+  max-width: 82vw;
+  max-height: 46vh;
+  overflow: auto;
+  transform: translate(-50%, -50%);
+  padding: 14px 16px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 14px;
+  background: #17151f;
+  color: #eee;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+/* ---- 3.34.6 群聊微信式 ---- */
+.group-list {
+  gap: 9px;
+  padding: 8px 14px 16px;
+}
+.group-msg {
+  align-items: center;
+  max-width: 92%;
+}
+.group-avatar-col {
+  display: flex;
+  flex: 0 0 32px;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.group-av {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+}
+.group-avatar-col .group-time {
+  margin: 0;
+  font-size: 8px;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-align: center;
+  color: rgba(255,255,255,.28);
+}
+.group-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.group-msg.you .group-body { align-items: flex-end; }
+.group-msg .group-name {
+  margin: 0 0 2px 4px;
+  color: rgba(235,230,245,.55);
+}
+.group-msg.load .group-name { color: rgba(185,166,255,.78); }
+.group-msg.saken .group-name { color: rgba(255,123,123,.78); }
+.group-msg.rinso .group-name { color: rgba(127,200,255,.78); }
+.group-msg.you .group-name {
+  margin: 0 4px 2px 0;
+  color: rgba(235,230,245,.45);
+}
+.group-bubble {
+  border-radius: 20px 20px 20px 6px;
+}
+.group-msg.you .group-bubble {
+  border-radius: 20px 20px 6px 20px;
+}
+.group-msg.repeat { margin-top: -3px; }
+
+.reply-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-left: 2px solid var(--c2, #cdb6ff);
+  border-radius: 8px;
+  background: rgba(255,255,255,.05);
+}
+.reply-bar[hidden] { display: none !important; }
+.reply-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.reply-copy b { font-size: 9px; font-weight: 500; color: var(--c2, #cdb6ff); }
+.reply-copy span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: rgba(255,255,255,.55); }
+.reply-bar button { padding: 2px 8px; border: 0; background: transparent; color: rgba(255,255,255,.5); font-size: 16px; }
+.chat-quote {
+  margin-bottom: 5px;
+  padding: 4px 8px;
+  border-left: 2px solid var(--c2, #cdb6ff);
+  border-radius: 5px;
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.52);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+body.chat-wechat .chat-bubble,
+body.chat-wechat .chat-msg.me .chat-bubble {
+  border-radius: 20px !important;
+}
+
+/* 群聊强制覆盖旧样式 */
+#group .group-msg { align-items: center !important; max-width: 92% !important; }
+#group .group-avatar-col { display: flex !important; flex: 0 0 32px !important; flex-direction: column !important; align-items: center !important; gap: 3px !important; }
+#group .group-bubble { border-radius: 20px !important; padding: 9px 13px !important; }
+#group .group-msg.you .group-bubble { border-radius: 20px !important; }
+#group .group-time { margin: 0 !important; font-size: 8px !important; color: rgba(255,255,255,.28) !important; text-align: center !important; }
+#group .group-name { margin: 0 0 2px 4px !important; color: rgba(235,230,245,.55) !important; }
+#group .group-msg.load .group-name { color: rgba(185,166,255,.78) !important; }
+#group .group-msg.saken .group-name { color: rgba(255,123,123,.78) !important; }
+#group .group-msg.rinso .group-name { color: rgba(127,200,255,.78) !important; }
+
+/* 只显示答卷内容，隐藏提示文字 */
+#intakeMini .intake-note,
+#memoryMini .memory-foot span,
+#memoryMini .memory-empty,
+#memoryMini .memory-fix {
+  display: none !important;
+}
+
+/* 微信式语音气泡 */
+.chat-bubble.voice-bubble,
+.group-bubble.voice-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 116px;
+  max-width: 210px;
+  background: rgba(255,255,255,.09) !important;
+  border-color: rgba(255,255,255,.12) !important;
+  color: rgba(255,255,255,.8) !important;
+}
+.voice-icon { font-size: 15px; color: var(--c2, #cdb6ff); }
+.voice-wave { flex: 1; font-size: 13px; letter-spacing: 1px; color: rgba(255,255,255,.55); }
+.voice-dur { font-size: 10px; color: rgba(255,255,255,.4); }
+
+#groupTitle {
+  outline: none;
+  cursor: text;
+  border-bottom: 1px dashed transparent;
+}
+#groupTitle:focus { border-bottom-color: rgba(255,255,255,.25); }
+#group .group-note { display: none !important; }
+
+/* 语音气泡：▶ + 波形 + 时长，不额外上色 */
+.chat-bubble.voice-bubble,
+.group-bubble.voice-bubble {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  min-width: 88px !important;
+  max-width: 160px !important;
+  padding: 9px 13px !important;
+  background: rgba(255,255,255,.08) !important;
+  border-color: rgba(255,255,255,.12) !important;
+  color: rgba(255,255,255,.8) !important;
+}
+.chat-bubble.voice-bubble .voice-play,
+.group-bubble.voice-bubble .voice-play {
+  font-size: 11px !important;
+  color: var(--c2, #cdb6ff) !important;
+}
+.chat-bubble.voice-bubble .voice-bars,
+.group-bubble.voice-bubble .voice-bars {
+  font-size: 13px !important;
+  letter-spacing: 0 !important;
+  color: rgba(255,255,255,.55) !important;
+}
+.chat-bubble.voice-bubble .voice-dur,
+.group-bubble.voice-bubble .voice-dur {
+  font-size: 11px !important;
+  color: rgba(255,255,255,.45) !important;
+}
+
+.chat-menu {
+  width: max-content !important;
+  min-width: 0 !important;
+  flex-wrap: nowrap !important;
+}
+.chat-menu button {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+}
+
+.lock-return-card {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background: rgba(4,4,8,.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.lock-return-card[hidden] { display: none !important; }
+.lock-return-card img {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,.18);
+}
+.lock-return-card p {
+  margin: 0;
+  color: #f2efe8;
+  font-size: 24px;
+  letter-spacing: .04em;
+}
+
+/* 语音气泡：📢 + 秒数纯文字 */
+.chat-bubble.voice-bubble,
+.group-bubble.voice-bubble {
+  display: inline-block !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  padding: 9px 14px !important;
+  background: rgba(255,255,255,.08) !important;
+  border-color: rgba(255,255,255,.12) !important;
+  color: rgba(255,255,255,.82) !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+}
+.voice-play, .voice-bars, .voice-dur, .voice-icon { display: none !important; }
+
+.chat-bubble.voice-bubble,
+.group-bubble.voice-bubble {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 9px 13px !important;
+  background: rgba(255,255,255,.08) !important;
+  border-color: rgba(255,255,255,.12) !important;
+  color: rgba(255,255,255,.8) !important;
+}
+.voice-bubble .voice-icon,
+.voice-bubble .voice-dur {
+  display: inline-flex !important;
+  align-items: center !important;
+}
+.voice-bubble .voice-icon svg {
+  width: 15px;
+  height: 15px;
+  color: var(--c2, #cdb6ff);
+}
+.voice-bubble .voice-dur {
+  font-size: 12px;
+  color: rgba(255,255,255,.5);
+}
+
+/* ---- 3.37 朋友圈 / 动态 ---- */
+.moments {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgba(3,3,6,.78);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.moments[hidden] { display: none !important; }
+.moments-panel {
+  width: min(96vw, 640px);
+  height: min(88vh, 820px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 18px;
+  background: #0d0c12;
+  color: #eee;
+}
+.moments-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.moments-head h2 { margin: 2px 0 0; font-size: 22px; font-weight: 500; }
+.moments-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px 20px;
+}
+.moment-card {
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 14px;
+  background: rgba(255,255,255,.035);
+}
+.moment-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.moment-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,.14);
+}
+.moment-head b { font-size: 13px; font-weight: 500; color: var(--c2, #cdb6ff); }
+.moment-head time { margin-left: auto; font-size: 9px; color: rgba(255,255,255,.3); }
+.moment-text {
+  margin: 9px 0 8px;
+  white-space: pre-wrap;
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(255,255,255,.84);
+}
+.moment-actions { display: flex; gap: 10px; }
+.moment-like {
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.5);
+  font-size: 11px;
+}
+.moment-like.on { color: #ff9bb5; }
+.moment-likes {
+  margin: 6px 0 0;
+  font-size: 10px;
+  color: rgba(255,255,255,.42);
+}
+.moment-comments {
+  margin-top: 7px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  background: rgba(255,255,255,.04);
+}
+.moment-comment { margin: 0 0 4px; font-size: 11px; line-height: 1.55; color: rgba(255,255,255,.62); }
+.moment-comment b { font-weight: 500; color: rgba(255,255,255,.45); }
+.moment-comment-form {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.moment-comment-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 8px;
+  background: rgba(255,255,255,.04);
+  color: #eee;
+  font-size: 11px;
+}
+.moment-comment-form button {
+  padding: 6px 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 8px;
+  background: rgba(255,255,255,.06);
+  color: #ddd;
+  font-size: 11px;
+}
+.moments-empty { padding: 30px 10px; text-align: center; color: rgba(255,255,255,.4); font-size: 12px; }
+
+.moment-reply-quote {
+  color: rgba(205,182,255,.55);
+  font-size: 10px;
+}
+
+.moment-post-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.moment-post-form textarea {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  padding: 8px 10px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 9px;
+  background: rgba(255,255,255,.04);
+  color: #eee;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.moment-post-form button {
+  align-self: flex-end;
+  padding: 8px 14px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 9px;
+  background: rgba(255,255,255,.07);
+  color: #eee;
+  font-size: 12px;
+}
+
+/* 右下角 + 发布动态 */
+.moments-panel { position: relative; }
+.moment-compose-btn {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 8;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 50%;
+  background: rgba(205,182,255,.16);
+  color: #eee;
+  font-size: 26px;
+  line-height: 44px;
+  text-align: center;
+  box-shadow: 0 6px 24px rgba(0,0,0,.35);
+}
+.moment-composer {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: flex;
+  align-items: flex-end;
+  padding: 14px;
+  background: rgba(3,3,6,.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.moment-composer[hidden] { display: none !important; }
+.moment-composer .moment-post-form {
+  flex-direction: column;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 14px;
+  background: #141219;
+}
+.moment-composer textarea { min-height: 90px; }
+.moment-compose-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.moment-compose-actions button {
+  padding: 7px 14px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 8px;
+  background: rgba(255,255,255,.07);
+  color: #eee;
+  font-size: 12px;
+}
+
+/* 角色活动状态 */
+.activity-badge {
+  position: absolute;
+  top: 62px;
+  left: 22px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 72vw;
+  padding: 5px 10px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 999px;
+  background: rgba(8,8,12,.34);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: rgba(255,255,255,.48);
+  font-size: 10px;
+  letter-spacing: .02em;
+  pointer-events: none;
+}
+.activity-badge i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--c2, #cdb6ff);
+  box-shadow: 0 0 0 0 rgba(205,182,255,.6);
+  animation: activityPulse 2.4s infinite;
+}
+@keyframes activityPulse {
+  0% { box-shadow: 0 0 0 0 rgba(205,182,255,.55); }
+  70% { box-shadow: 0 0 0 6px rgba(205,182,255,0); }
+  100% { box-shadow: 0 0 0 0 rgba(205,182,255,0); }
+}
+
+.pet-checks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 10px;
+  max-width: 190px;
+}
+.pet-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: rgba(255,255,255,.62);
+}
+.pet-checks input { accent-color: #cdb6ff; }
+
+.alarm-row {
+  display: flex;
+  gap: 8px;
+  margin: 6px 0;
+}
+.alarm-row input,
+.alarm-row select {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 设置分类 */
+.settings-cats {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 0 10px;
+  margin-bottom: 4px;
+}
+.settings-cats button {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 999px;
+  background: rgba(255,255,255,.04);
+  color: rgba(255,255,255,.5);
+  font-size: 10px;
+}
+.settings-cats button.on {
+  border-color: rgba(205,182,255,.45);
+  color: #fff;
+  background: rgba(205,182,255,.12);
+}
+.settings-hide { display: none !important; }
+
+/* 设置全屏 */
+#mini {
+  padding: 0 !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+}
+#mini .mini-card {
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+  overflow-y: auto !important;
+  padding-top: 22px;
+}
+
+body.chat-wechat .chat-bubble.voice-bubble {
+  border-radius: 20px 20px 20px 6px !important;
+}
+
+.chat-action-speak svg {
+  width: 15px;
+  height: 15px;
+  vertical-align: middle;
+}
+body.chat-wechat .chat-action-speak {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 设置分类完整显示 */
+.settings-cats {
+  flex-wrap: wrap !important;
+  overflow: visible !important;
+  gap: 7px !important;
+  padding: 10px 0 12px !important;
+}
+.settings-cats button {
+  min-height: 28px !important;
+  padding: 4px 12px !important;
+  white-space: nowrap !important;
+  line-height: 20px !important;
+}
+#mini .mini-card {
+  height: 100vh !important;
+  height: 100dvh !important;
+  padding-bottom: 40px !important;
+}

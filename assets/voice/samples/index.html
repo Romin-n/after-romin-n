@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>语音 A/B 试听 · AFTER</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 20px 60px; background: #08080b; color: #e9e9ee; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  h1 { margin: 0 0 6px; font-size: 20px; letter-spacing: .06em; }
+  .sub { margin: 0 0 26px; color: rgba(255,255,255,.4); font-size: 12px; line-height: 1.8; }
+  section { max-width: 880px; margin: 0 auto 30px; padding: 20px; border-radius: 18px; background: #101116; border: 1px solid rgba(255,255,255,.08); }
+  h2 { margin: 0 0 4px; font-size: 16px; letter-spacing: .12em; }
+  h2 small { margin-left: 8px; font-size: 10px; font-weight: 400; letter-spacing: .04em; color: rgba(255,255,255,.35); }
+  blockquote { margin: 8px 0 16px; padding: 10px 14px; border-left: 2px solid rgba(255,255,255,.18); color: rgba(255,255,255,.7); font-size: 13px; line-height: 1.9; }
+  .cards { display: flex; flex-wrap: wrap; gap: 14px; }
+  .card { flex: 1 1 320px; padding: 14px; border-radius: 14px; background: #15161d; border: 1px solid rgba(255,255,255,.07); }
+  .card b { display: block; margin-bottom: 8px; font-size: 12px; letter-spacing: .06em; color: rgba(255,255,255,.75); }
+  audio { width: 100%; height: 36px; }
+  .pick { margin-top: 10px; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: transparent; color: rgba(255,255,255,.6); font-size: 11px; cursor: pointer; }
+  .pick.on { background: #2a2350; border-color: #8a7bd8; color: #fff; }
+  .missing { flex: 1 1 320px; padding: 14px; border-radius: 14px; border: 1px dashed rgba(255,255,255,.14); color: rgba(255,255,255,.35); font-size: 12px; line-height: 1.8; }
+  .summary { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; padding: 10px 16px; border-radius: 999px; background: rgba(20,20,28,.92); border: 1px solid rgba(255,255,255,.12); font-size: 12px; white-space: nowrap; }
+  .summary button { padding: 5px 10px; border-radius: 999px; border: 0; background: #2a2350; color: #fff; font-size: 11px; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>语音 A/B 试听</h1>
+<p class="sub">A = 正选（文件名不带“备选”），B = 备选。听完点「选这个」，底部会生成结果，复制发我就行。</p>
+
+<section>
+  <h2>L <small>Japanese_IntellectualSenior</small></h2>
+  <blockquote>「……おかえり。今日は、まず君の話を聞きたい。」</blockquote>
+  <div class="cards">
+    <div class="card">
+      <b>A · 正选</b>
+      <audio controls preload="metadata" src="L-chosen.mp3"></audio>
+      <button class="pick" data-pick="L:A">选这个</button>
+    </div>
+    <div class="card">
+      <b>B · 备选</b>
+      <audio controls preload="metadata" src="L-B.mp3"></audio>
+      <button class="pick" data-pick="L:B">选这个</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>左见 <small>Japanese_OptimisticYouth</small></h2>
+  <blockquote>「おい、やっと来たな。……ちょっとだけ、付き合ってくれよ。」</blockquote>
+  <div class="cards">
+    <div class="card">
+      <b>A · 正选</b>
+      <audio controls preload="metadata" src="saken-A.mp3"></audio>
+      <button class="pick" data-pick="左见:A">选这个</button>
+    </div>
+    <div class="card">
+      <b>B · 备选</b>
+      <audio controls preload="metadata" src="saken-B.mp3"></audio>
+      <button class="pick" data-pick="左见:B">选这个</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>林创 <small>Japanese_SeriousCommander</small></h2>
+  <blockquote>「……来たんだ。今日の光、君を描くのにちょうどいい。」</blockquote>
+  <div class="cards">
+    <div class="card">
+      <b>A · 正选</b>
+      <audio controls preload="metadata" src="rinso-A.mp3"></audio>
+      <button class="pick" data-pick="林创:A">选这个</button>
+    </div>
+    <div class="card">
+      <b>B · 备选</b>
+      <audio controls preload="metadata" src="rinso-B.mp3"></audio>
+      <button class="pick" data-pick="林创:B">选这个</button>
+    </div>
+  </div>
+</section>
+
+<div class="summary">
+  <span id="summary">L=? ；左见=? ；林创=?</span>
+  <button id="copy">复制</button>
+</div>
+
+<script>
+  const picked = {};
+  const summary = document.getElementById('summary');
+  document.querySelectorAll('[data-pick]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const [char, cand] = btn.dataset.pick.split(':');
+      picked[char] = cand;
+      document.querySelectorAll('[data-pick]').forEach((b) => {
+        const [c, k] = b.dataset.pick.split(':');
+        b.classList.toggle('on', picked[c] === k);
+      });
+      summary.textContent = `L=${picked.L || '?'} ；左见=${picked['左见'] || '?'} ；林创=${picked['林创'] || '?'}`;
+    });
+  });
+  document.getElementById('copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(summary.textContent);
+      document.getElementById('copy').textContent = '已复制';
+      setTimeout(() => (document.getElementById('copy').textContent = '复制'), 1500);
+    } catch {
+      /* ignore */
+    }
+  });
+</script>
+</body>
+</html>

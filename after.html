@@ -12,28 +12,44 @@
 <meta name="application-name" content="AFTER" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
-
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+</script>
 <title>AFTER</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050606'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23e01b2f' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="css/after.css?v=311" />
-<style>
-.age-card{width:calc(100vw - 48px)!important;min-width:0!important;max-width:440px!important;overflow-wrap:anywhere;}
-.age-actions button{appearance:none;-webkit-appearance:none;border:1px solid #3a3348;background:#1b1724;color:#eee;border-radius:10px;padding:12px 10px;font-size:14px;}
-.age-actions #ageYes{background:#b8a7d9;color:#15121c;border-color:#b8a7d9;}
-</style>
+<link rel="stylesheet" href="css/after.css?v=368" />
 </head>
 <body>
 <div class="age-gate" id="ageGate" hidden>
   <div class="age-card">
     <p class="memory-kicker">AFTER · 18+</p>
     <h1>成年内容确认</h1>
-    <p>本作包含成年向的亲密内容、囚禁线与较强的情感描写。<br />请确认你已满 18 岁，并自愿继续。</p>
+    <p>AFTER 是 18+ 非商业同人作品。<br />包含成年角色之间的情感、占有欲、亲密暗示，以及轻度恐怖、囚禁线内容。<br />请确认你已满 18 岁，并自愿继续。</p>
     <div class="age-actions">
-      <button id="ageYes">我已满 18 岁</button>
-      <button id="ageNo">未满 18 岁</button>
+      <button id="ageYes">我已满 18 岁，继续</button>
+      <button id="ageNo">未满 18 岁，退出</button>
     </div>
     <p class="age-small" id="ageMsg">未满 18 岁请退出。</p>
   </div>
+</div>
+<div class="update-gate" id="updateGate" hidden>
+  <div class="update-card">
+    <p class="memory-kicker" id="updateKicker">AFTER · UPDATE</p>
+    <h1 id="updateTitle">更新内容</h1>
+    <div class="update-body" id="updateBody"></div>
+    <div class="age-actions">
+      <button id="updateGo" hidden>去更新</button>
+      <button id="updateLater">继续用旧版</button>
+    </div>
+  </div>
+</div>
+<div class="lock-return-card" id="lockReturnCard" hidden>
+  <img id="lockReturnAvatar" src="assets/portraits/load.jpg" alt="L" />
+  <p id="lockReturnText">抓到你了 ^ ^</p>
 </div>
 <main class="main" id="main">
   <div class="portrait" id="portrait"></div>
@@ -44,6 +60,8 @@
   <header class="top">
     <div class="brand">AFTER</div>
     <div class="top-actions">
+      <button data-act="offline">离线</button>
+      <button data-act="group">群聊</button>
       <button data-act="perm">权限</button>
       <button data-act="memory">记忆</button>
       <button data-act="settings">设置</button>
@@ -185,6 +203,10 @@
       <button class="vn-regen" id="vnRegen" aria-label="重新生成">↻</button>
       <span class="vn-token" id="vnToken"></span>
     </div>
+    <div class="reply-bar" id="replyBar" hidden>
+      <div class="reply-copy"><b id="replyWho"></b><span id="replyText"></span></div>
+      <button type="button" id="replyCancel" aria-label="取消回复">×</button>
+    </div>
     <form class="vn-input-line" id="talkForm">
       <span class="vn-arrow">›</span>
       <input id="talkInput" placeholder="说点什么……" autocomplete="off" maxlength="600" />
@@ -196,6 +218,8 @@
 <div class="mini" id="mini" hidden>
   <div class="mini-card">
     <h3>设置</h3>
+    <button id="offlineToggleMain">离线陪伴：关</button>
+    <p class="mini-note">不连网也能聊天；开启后不需要 API Key。</p>
     <h3 class="settings-heading">桌面图标</h3>
     <div class="icon-choices">
       <button data-icon="a">A · Load</button>
@@ -203,6 +227,7 @@
       <button data-icon="c">C · 林创</button>
     </div>
     <p class="mini-note">切换后桌面图标可能需要刷新，有的手机会让你重新添加快捷方式。</p>
+    <h3 class="settings-heading">主动消息与通知</h3>
     <div class="mini-row">
       <div>
         <b>主动消息</b>
@@ -242,6 +267,64 @@
       </div>
       <button id="cgFit">完整画面</button>
     </div>
+    <div class="mini-row">
+      <div>
+        <b>聊天样式</b>
+        <small>微信式消息列表 / 3.33 单句框</small>
+      </div>
+      <select id="chatStyle">
+        <option value="wechat">微信式</option>
+        <option value="vn">单句对话框</option>
+      </select>
+    </div>
+    <h3 class="settings-heading">设备感知</h3>
+    <div class="mini-row">
+      <div>
+        <b>电量</b>
+        <small id="batteryInfo">读取中…</small>
+      </div>
+      <button id="batteryRefresh">刷新</button>
+    </div>
+    <div class="mini-row">
+      <div>
+        <b>其他 App 主动消息</b>
+        <small>检测到你在别的 App 时，桌宠会开口</small>
+      </div>
+      <button class="switch" id="appProactiveToggle" aria-pressed="false"><i></i></button>
+    </div>
+    <h3 class="settings-heading">角色闹钟</h3>
+    <div class="alarm-row">
+      <input id="alarmTime" type="time" value="07:00" />
+      <select id="alarmChar">
+        <option value="load">Load</option>
+        <option value="saken">左见</option>
+        <option value="rinso">林创</option>
+      </select>
+    </div>
+    <input id="alarmText" placeholder="闹钟时他说什么（可不填）" maxlength="60" />
+    <div class="alarm-row">
+      <button id="alarmSet">设定闹钟</button>
+      <button id="alarmCancel">取消</button>
+    </div>
+    <small class="mini-note" id="alarmState">闹钟需要通知权限；精确时间可能需要系统授权。</small>
+    <h3 class="settings-heading">L 的权限</h3>
+    <div class="mini-row">
+      <div>
+        <b>L 能看到什么</b>
+        <small>其他角色聊天与已删除记录</small>
+      </div>
+      <select id="lAdmin">
+        <option value="0">关闭</option>
+        <option value="1">只看当前</option>
+        <option value="2">全部聊天</option>
+        <option value="3">全部 + 已删除</option>
+      </select>
+    </div>
+    <h3 class="settings-heading">锁应用</h3>
+    <button id="lockWhitelist">L 锁白名单</button>
+    <button id="lockStart">锁住其他 App</button>
+    <button id="lockStop">解除</button>
+    <p class="mini-note">打开后勾选必须保留的软件；电话、短信、紧急功能永远保留。</p>
     <button id="openGroup">群聊 · 三个人的修罗场</button>
     <div class="orientation-row">
       <span>屏幕方向</span>
@@ -254,9 +337,20 @@
     <div class="mini-row">
       <div>
         <b>桌宠</b>
-        <small>开启后自动显示，关掉就收回</small>
+        <small>默认只显示一个角色</small>
       </div>
       <button class="switch" id="petToggle" aria-pressed="false"><i></i></button>
+    </div>
+    <div class="mini-row">
+      <div>
+        <b>显示角色</b>
+        <small>勾选谁，谁就在桌面</small>
+      </div>
+      <div class="pet-checks">
+        <label><input type="checkbox" data-pet="load" checked /> <span>Load</span></label>
+        <label><input type="checkbox" data-pet="saken" checked /> <span>左见</span></label>
+        <label><input type="checkbox" data-pet="rinso" checked /> <span>林创</span></label>
+      </div>
     </div>
     <div class="size-row">
       <span>大小</span>
@@ -302,6 +396,8 @@
     <h3 class="settings-heading">数据迁移</h3>
     <button id="exportData">导出聊天记录</button>
     <button id="importData">导入聊天记录</button>
+    <button id="shareDiagnostics">导出诊断日志</button>
+    <p class="mini-note">闪退后点这里，把崩溃记录发给开发者。</p>
     <input type="file" id="importFile" accept=".json,application/json" hidden />
     <p class="mini-note">网页版/便携版先导出，再在 APK 里导入。重复消息会合并，不会直接清零；API Key 不会导出。</p>
     <button id="openAbout">关于 / 版权</button>
@@ -397,11 +493,24 @@
     </datalist>
     <p class="mini-note">DeepSeek 官方 API：推荐 <b>deepseek-flash</b>，实验版 <b>deepseek-v4-flash-vision-exp</b>。旧的 deepseek-chat / deepseek-reasoner 不支持图片；deepseek-vl2 需要第三方或本地服务。</p>
     <input id="aiKey" type="password" placeholder="API Key" autocomplete="off" />
+    <button id="offlineToggle">离线陪伴模式：关</button>
+    <p class="mini-note">开启后不连网也能聊天，角色按记忆和当前情境本地回复；不需要 Key。</p>
     <div class="temp-row">
       <div class="temp-head"><span>温度</span><b id="aiTempValue">0.85</b></div>
       <input id="aiTemp" type="range" min="0" max="1.5" step="0.05" value="0.85" />
     </div>
     <p class="mini-note">低一点更稳、更像人设；高一点更发散。推荐 0.7–1.0。</p>
+    <div class="mini-row">
+      <div>
+        <b>回复长度</b>
+        <small>角色一次分几条消息</small>
+      </div>
+      <select id="replyLength">
+        <option value="short">短</option>
+        <option value="normal">标准</option>
+        <option value="long">长</option>
+      </select>
+    </div>
     <p class="mini-note">「让他看屏幕」需要支持图片输入的视觉模型；普通聊天模型看不了图。</p>
     <label class="mini-check"><input type="checkbox" id="aiNoStream" /><span>兼容模式（关闭流式，某些中转必须）</span></label>
     <button id="aiModels">获取模型列表</button>
@@ -539,7 +648,8 @@
     <button class="memory-fix" id="memoryFix" hidden>旧答卷缺「真结局选了谁」，点这里补全</button>
     <div class="memory-body" id="memoryBody"></div>
     <footer class="memory-foot">
-      <span>来源：你的记忆卡 + 游戏原作 · 只读</span>
+      <span>来源：你的记忆卡 + 游戏原作 · 原作只读</span>
+      <button id="memoryEdit">编辑答卷</button>
     </footer>
   </div>
 </div>
@@ -560,17 +670,23 @@
   <div class="group-panel">
     <header class="group-head">
       <div>
-        <p class="group-kicker">AFTER · 平行小剧场</p>
-        <h2>三个人的修罗场</h2>
+        <p class="group-kicker">AFTER</p>
+        <h2 id="groupTitle" contenteditable="true" spellcheck="false">平行小剧场</h2>
       </div>
       <div class="group-head-actions">
+        <button id="groupBg">背景</button>
         <button id="groupHistory">记录</button>
         <button id="groupClear">清空</button>
         <button id="groupClose" aria-label="关闭">×</button>
       </div>
     </header>
+    <input type="file" id="groupBgFile" accept="image/*" hidden />
     <p class="group-note">非正史 · 会引用你们私下的聊天 · 三个人同时在场</p>
     <div class="group-list" id="groupList"></div>
+    <div class="reply-bar" id="groupReplyBar" hidden>
+      <div class="reply-copy"><b id="groupReplyWho"></b><span id="groupReplyText"></span></div>
+      <button type="button" id="groupReplyCancel" aria-label="取消回复">×</button>
+    </div>
     <form class="group-form" id="groupForm">
       <input id="groupInput" maxlength="200" placeholder="你想对三个人说什么……" autocomplete="off" />
       <button type="submit">发送</button>
@@ -716,12 +832,20 @@ window.__AFTER_SHOW_FATAL__ = function (msg) {
     document.body.appendChild(box);
   } catch (ignored) {}
 };
+window.__AFTER_LOG_ERROR__ = function (msg) {
+  try {
+    if (window.AndroidBridge && typeof window.AndroidBridge.logJsError === 'function') {
+      window.AndroidBridge.logJsError(String(msg || '').slice(0, 4000));
+    }
+  } catch (ignored) {}
+};
 window.addEventListener('error', function (e) {
   try {
     if (!e || !e.message) return;
     var msg = e.message;
     if (e.filename) msg += ' @ ' + String(e.filename).split('/').pop() + ':' + (e.lineno || 0);
     window.__AFTER_ERROR__ = msg;
+    window.__AFTER_LOG_ERROR__(msg);
     window.__AFTER_SHOW_FATAL__(msg);
   } catch (ignored) {}
 });
@@ -730,6 +854,7 @@ window.addEventListener('unhandledrejection', function (e) {
     var r = e && e.reason;
     var msg = (r && r.message) ? r.message : String(r || 'Promise 错误');
     window.__AFTER_ERROR__ = msg;
+    window.__AFTER_LOG_ERROR__(msg);
     window.__AFTER_SHOW_FATAL__(msg);
   } catch (ignored) {}
 });
@@ -773,8 +898,8 @@ setTimeout(function () {
 })();
 </script>
 <script>window.AFTER_STATIC = true;</script>
-<script src="voice-index.js?v=311"></script>
-<script src="js/after.classic.js?v=311"></script>
+<script src="voice-index.js?v=368"></script>
+<script src="js/after.classic.legacy.js?v=368"></script>
 </body>
 </html>
 

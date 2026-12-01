@@ -1,22 +1,15 @@
-{
+﻿{
   "name": "AFTER · EmptyBox",
   "short_name": "AFTER",
-  "description": "EmptyBox 非商业同人伴生 App · Web 版 3.11",
-  "start_url": "./index.html",
+  "description": "EmptyBox 陪伴 App · 真结局之后",
+  "start_url": "./after.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#050506",
   "theme_color": "#050506",
   "icons": [
-    {
-      "src": "./assets/icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "./assets/icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
   ]
 }
