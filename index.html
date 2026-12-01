@@ -1,47 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-<meta name="theme-color" content="#05060a" />
-<title>EmptyBox OS</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305060a'/%3E%3Crect x='9' y='12' width='14' height='12' rx='2' fill='none' stroke='%23e8323c' stroke-width='2'/%3E%3Cpath d='M12 12V9a4 4 0 0 1 8 0v3' fill='none' stroke='%23e8323c' stroke-width='2'/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="css/os.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05060a" />
+  <meta http-equiv="refresh" content="0;url=./after.html" />
+  <title>AFTER</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #05060a;
+      color: #eee;
+      font-family: -apple-system, "Noto Sans SC", sans-serif;
+      display: grid;
+      place-items: center;
+    }
+    a {
+      color: #e8323c;
+      text-decoration: none;
+      font-size: 18px;
+      letter-spacing: .08em;
+    }
+  </style>
 </head>
 <body>
-<div class="stage">
-  <div class="device" id="device">
-    <div class="screen" id="screen">
-      <div class="statusbar" id="statusbar">
-        <span class="sb-time" id="sb-time">9:41</span>
-        <span class="sb-right">
-          <span class="sb-perm" id="sb-perm" hidden><i></i>无障碍</span>
-          <span class="sb-net">5G</span>
-          <span class="sb-batt"><i></i></span>
-        </span>
-      </div>
-
-      <div class="screen-view" id="view"></div>
-
-      <div class="navbar"><span class="nav-pill" id="nav-pill"></span></div>
-
-      <div class="shade" id="shade" hidden></div>
-      <div class="toast" id="toast" hidden></div>
-
-      <div class="perm-pill" id="perm-pill" hidden>
-        <span class="pp-dot"></span>
-        <span class="pp-text" id="perm-pill-text">无障碍服务运行中</span>
-      </div>
-
-      <div class="takeover" id="takeover" hidden>
-        <div class="tk-icon">◉</div>
-        <div class="tk-title">无障碍服务</div>
-        <div class="tk-sub" id="takeover-sub">正在切换应用</div>
-      </div>
-    </div>
-  </div>
-  <div class="stage-note">一台被托管的手机 · 建议戴耳机</div>
-</div>
-<script type="module" src="js/os/main.js"></script>
+  <a href="./after.html">进入 AFTER</a>
+  <script>location.replace('./after.html');</script>
 </body>
 </html>
